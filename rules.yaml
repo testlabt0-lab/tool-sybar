@@ -1,0 +1,45 @@
+rules:
+- actions:
+  - isolate_endpoint
+  - block_url
+  - notify_soc
+  conditions:
+    keywords:
+    - phishing
+    - email
+    - suspicious link
+    severity:
+    - high
+    - critical
+  description: كشف حوادث التصيد
+  enabled: true
+  name: Phishing Detection
+- actions:
+  - isolate_endpoint
+  - collect_forensics
+  - block_hash
+  - notify_management
+  conditions:
+    keywords:
+    - malware
+    - ransomware
+    - trojan
+    severity:
+    - critical
+  description: تفشي البرمجيات الخبيثة
+  enabled: true
+  name: Malware Outbreak
+- actions:
+  - block_ip
+  - reset_credentials
+  - notify_admin
+  conditions:
+    keywords:
+    - bruteforce
+    - multiple failed login
+    source:
+    - firewall
+    - ids
+  description: هجوم القوة الغاشمة
+  enabled: true
+  name: Brute Force Attack
