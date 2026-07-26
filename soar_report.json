@@ -1,0 +1,148 @@
+{
+  "timestamp": "2026-07-19T20:24:47.756718",
+  "statistics": {
+    "total_incidents": 3,
+    "by_status": {
+      "new": 3
+    },
+    "by_severity": {
+      "HIGH": 1,
+      "CRITICAL": 1,
+      "LOW": 1
+    },
+    "tools_registered": 3,
+    "playbooks_active": 2,
+    "enriched_incidents": 3,
+    "average_response_time_seconds": 0,
+    "system_metrics": {
+      "total_incidents_created": 3,
+      "total_playbooks_executed": 2,
+      "total_iocs_checked": 0,
+      "average_response_time": 0
+    },
+    "threat_intel_stats": {
+      "total_malicious_ips": 5,
+      "total_malicious_domains": 3,
+      "total_malicious_hashes": 0,
+      "total_attack_patterns": 0
+    }
+  },
+  "incidents": [
+    {
+      "id": "INC-D5BB34B0",
+      "title": "Phishing Attack Detected",
+      "severity": "HIGH",
+      "source": "firewall",
+      "description": "Suspicious connection from IP 192.168.1.100 attempting phishing",
+      "status": "new",
+      "created_at": "2026-07-19T20:24:47.755349",
+      "updated_at": "2026-07-19T20:24:47.756078",
+      "actions_taken": [
+        {
+          "action": "Phishing Response:Block Malicious IP",
+          "result": {
+            "success": true,
+            "action": "block_ip",
+            "ip": "192.168.1.100"
+          },
+          "timestamp": "2026-07-19T20:24:47.755917"
+        },
+        {
+          "action": "Phishing Response:Send Alert Email",
+          "result": {
+            "success": true,
+            "email_id": 1
+          },
+          "timestamp": "2026-07-19T20:24:47.756025"
+        },
+        {
+          "action": "Phishing Response:Log to SIEM",
+          "result": {
+            "success": false,
+            "error": "إجراء غير معروف"
+          },
+          "timestamp": "2026-07-19T20:24:47.756075"
+        }
+      ],
+      "assigned_to": null,
+      "tags": [
+        "C2/Attack",
+        "high_risk"
+      ],
+      "evidence_count": 0,
+      "enrichment": {
+        "geo_location": "Unknown Location (Simulated)",
+        "owner": "Unknown Owner (Simulated)",
+        "reputation_score": -85,
+        "related_incidents": [],
+        "threat_actor": "C2/Attack",
+        "campaign": null
+      }
+    },
+    {
+      "id": "INC-5522D04E",
+      "title": "Ransomware Activity",
+      "severity": "CRITICAL",
+      "source": "endpoint",
+      "description": "Ransomware behavior detected from IP 10.0.0.50",
+      "status": "new",
+      "created_at": "2026-07-19T20:24:47.756141",
+      "updated_at": "2026-07-19T20:24:47.756457",
+      "actions_taken": [
+        {
+          "action": "Critical Incident Response:Immediate Block",
+          "result": {
+            "success": true,
+            "action": "block_ip",
+            "ip": "auto-detect"
+          },
+          "timestamp": "2026-07-19T20:24:47.756361"
+        },
+        {
+          "action": "Critical Incident Response:Critical Alert",
+          "result": {
+            "success": true,
+            "email_id": 2
+          },
+          "timestamp": "2026-07-19T20:24:47.756455"
+        }
+      ],
+      "assigned_to": null,
+      "tags": [
+        "C2/Attack",
+        "high_risk"
+      ],
+      "evidence_count": 0,
+      "enrichment": {
+        "geo_location": "Unknown Location (Simulated)",
+        "owner": "Unknown Owner (Simulated)",
+        "reputation_score": -85,
+        "related_incidents": [],
+        "threat_actor": "C2/Attack",
+        "campaign": null
+      }
+    },
+    {
+      "id": "INC-22C0564C",
+      "title": "Failed Login Attempt",
+      "severity": "LOW",
+      "source": "authentication",
+      "description": "Multiple failed login attempts for user admin",
+      "status": "new",
+      "created_at": "2026-07-19T20:24:47.756521",
+      "updated_at": "2026-07-19T20:24:47.756521",
+      "actions_taken": [],
+      "assigned_to": null,
+      "tags": [],
+      "evidence_count": 0,
+      "enrichment": {
+        "geo_location": null,
+        "owner": null,
+        "reputation_score": 0,
+        "related_incidents": [],
+        "threat_actor": null,
+        "campaign": null
+      }
+    }
+  ]
+}
